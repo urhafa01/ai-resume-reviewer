@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { generateDemoInsights, ruleBasedRewrite } from "@/lib/ai/demo";
+import { gapAdvice, generateDemoInsights, ruleBasedRewrite } from "@/lib/ai/demo";
 import { groundInsights, introducesUnverifiedNumbers } from "@/lib/ai/grounding";
 import { generateInsights } from "@/lib/ai";
 import { buildUserPrompt, fence } from "@/lib/ai/prompt";
@@ -103,6 +103,20 @@ describe("demo insights", () => {
     expect(rewrite.startsWith("Wrote REST endpoints")).toBe(true);
     expect(rewrite).toContain("[measurable outcome");
     expect(introducesUnverifiedNumbers(weak.text, rewrite)).toBe(false);
+  });
+
+  it("ranks required gaps before preferred ones", () => {
+    const gaps = generateDemoInsights(report).gaps;
+    const importance = gaps.map((g) => report.skills.find((s) => s.name === g.area)?.importance);
+    const firstPreferred = importance.indexOf("preferred");
+    expect(firstPreferred === -1 || importance.slice(firstPreferred).every((i) => i === "preferred")).toBe(true);
+  });
+
+  it("gives soft skills evidence-based advice instead of a project template", () => {
+    const communication = report.skills.find((s) => s.id === "communication")!;
+    expect(gapAdvice(communication)).not.toMatch(/project using/);
+    const graphql = report.skills.find((s) => s.id === "graphql")!;
+    expect(gapAdvice(graphql)).toMatch(/project using GraphQL/);
   });
 
   it("does not stack verbs when the replacement already is one", () => {

@@ -166,7 +166,7 @@ export function ReviewerApp() {
       {result && (
         <div className="space-y-6">
           <div className="sticky top-0 z-10 -mx-4 flex items-center gap-4 overflow-x-auto bg-canvas/90 px-4 py-2 backdrop-blur sm:mx-0 sm:rounded-xl sm:px-3">
-            <h2 ref={resultsRef} tabIndex={-1} className="shrink-0 text-sm font-semibold text-ink focus:outline-none">
+            <h2 ref={resultsRef} tabIndex={-1} className="shrink-0 text-sm font-semibold text-ink outline-none focus:outline-none focus-visible:outline-none">
               Results
             </h2>
             <nav aria-label="Result sections" className="flex gap-1">

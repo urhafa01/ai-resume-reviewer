@@ -78,6 +78,21 @@ export function ruleBasedRewrite(bullet: BulletAssessment): { rewrite: string; r
   };
 }
 
+/** Next-step advice that fits the kind of skill, not one template for all. */
+export function gapAdvice(skill: SkillMatch): string {
+  if (skill.status === "transferable") {
+    const related = skill.transferableFrom?.split(",")[0]?.trim() ?? "the related skill";
+    return `You have ${skill.transferableFrom}. Name it explicitly and frame it as transferable, e.g. “built with ${related}, comparable to ${skill.name}”.`;
+  }
+  if (skill.category === "soft") {
+    return `Show it with evidence rather than the word itself: one bullet about a concrete moment, such as a design doc you wrote, a demo you presented, or a decision you aligned a team on.`;
+  }
+  if (skill.category === "practice") {
+    return `If you have practised ${skill.name} (an internship, coursework, a team project), describe one concrete instance in a bullet. If not, apply it deliberately in your next project and document it in the README.`;
+  }
+  return `If you have used ${skill.name} anywhere (coursework, a hackathon, a side project), add a bullet that shows what you built with it. If not, a small scoped project using ${skill.name} is the most credible fix.`;
+}
+
 function skillList(skills: SkillMatch[], limit: number): string {
   const names = skills.slice(0, limit).map((s) => s.name);
   if (names.length <= 1) return names.join("");
@@ -109,13 +124,14 @@ export function generateDemoInsights(report: AnalysisReport): AiInsights {
   if (structure?.score && structure.score >= 80) strengths.push("Clean, ATS-friendly structure with standard section headings and contact details.");
   if (strengths.length === 0) strengths.push("The resume has a clear foundation to build on for this posting.");
 
-  const gaps = missing.slice(0, 5).map((skill) => ({
+  // Required gaps first, then by how often the posting repeats them.
+  const rankedGaps = [...missing].sort(
+    (a, b) => Number(b.importance === "required") - Number(a.importance === "required") || b.mentions - a.mentions,
+  );
+  const gaps = rankedGaps.slice(0, 5).map((skill) => ({
     area: skill.name,
     whyItMatters: `The posting lists ${skill.name} as ${skill.importance === "required" ? "a requirement" : "a nice-to-have"}${skill.mentions > 1 ? ` and mentions it ${skill.mentions} times` : ""}.`,
-    howToAddress:
-      skill.status === "transferable"
-        ? `You have ${skill.transferableFrom}. Name it explicitly and frame it as transferable, e.g. “relational modelling with ${skill.transferableFrom?.split(",")[0]} (comparable to ${skill.name})”.`
-        : `If you have used ${skill.name} anywhere (coursework, a hackathon, a side project), add a bullet that shows what you built with it. If not, a small scoped project using ${skill.name} is the most credible fix.`,
+    howToAddress: gapAdvice(skill),
   }));
 
   const actionPlan: AiInsights["actionPlan"] = [];

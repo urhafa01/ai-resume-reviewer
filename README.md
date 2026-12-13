@@ -1,12 +1,48 @@
 # Shortlist — AI Resume Reviewer
 
+[![CI](https://github.com/urhafa01/ai-resume-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/urhafa01/ai-resume-reviewer/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/live%20demo-vercel-000?logo=vercel)](https://ai-resume-reviewer-bay.vercel.app)
+
+**Live demo: [ai-resume-reviewer-bay.vercel.app](https://ai-resume-reviewer-bay.vercel.app)**. It runs in demo mode with no API key; click "Load a sample resume and job" to try it.
+
+![Score summary and breakdown](docs/screenshots/02-score-breakdown.png)
+
 Score a resume against a specific job posting with a **transparent, deterministic model**, then get **AI coaching grounded in that analysis**: missing skills, weak bullets, keyword gaps and a prioritised action plan.
 
 Most "AI resume reviewers" send the resume to a model and display whatever number it returns. Shortlist does the opposite. Code computes the score from six published components, so the same input always gives the same result and every point can be explained. The language model only writes the coaching, and it is fenced in: it receives the computed findings, cannot change the score, and its rewrites are checked against the real resume before they reach the screen.
 
-**Stack:** Next.js 16 (App Router) · TypeScript (strict) · Tailwind CSS 4 · OpenAI Responses API with structured outputs · Zod · unpdf · Vitest
+**Stack:** Next.js 16 (App Router) · TypeScript (strict) · Tailwind CSS 4 · OpenAI Responses API with structured outputs · Zod · unpdf · Vitest · Vercel
 
 ---
+
+## Screenshots
+
+All screenshots were captured from the live deployment, using the app's built-in fictional sample resume and job posting.
+
+| Skills and keywords, with evidence | Input screen |
+|---|---|
+| ![Skills match with the evidence panel open](docs/screenshots/03-skills-keywords.png) | ![Input screen with the sample loaded](docs/screenshots/01-input.png) |
+
+| Bullet rewrites | Action plan and gaps |
+|---|---|
+| ![Bullet impact scores with suggested rewrites](docs/screenshots/04-bullet-rewrites.png) | ![Action plan, strengths and gaps](docs/screenshots/05-action-plan.png) |
+
+| Mobile | Dark theme |
+|---|---|
+| <img src="docs/screenshots/06-mobile.png" alt="Results on a 390px-wide phone screen" width="280"> | ![Results in the dark theme](docs/screenshots/07-dark.png) |
+
+## Verification status
+
+| Area | Status |
+|---|---|
+| Deterministic scoring, skill matching, keyword and bullet analysis | Verified: unit tests, plus manual checks on the live site |
+| PDF upload and text extraction | Verified: tests with generated PDFs, plus a real upload through the live UI |
+| Demo-mode insights (no API key) | Verified on the live deployment |
+| Input validation, origin check, body limits, rate limiting | Verified: route-handler tests, plus requests against the live API (400/403/413/415/429) |
+| Security headers (CSP, HSTS, frame, referrer, permissions) | Verified on the live deployment |
+| Responsive layout (375 px, 390 px, 768 px, desktop) and dark theme | Verified in a real browser against the live site |
+| OpenAI request and response handling | Tested against the real OpenAI SDK with a stubbed HTTP layer: strict JSON schema, parsing, error mapping |
+| **Live OpenAI calls with a real API key** | **Not yet verified.** The deployment has no key configured. Add `OPENAI_API_KEY` to enable it, then run one analysis to confirm. |
 
 ## Features
 
@@ -137,7 +173,7 @@ Without a key the app runs in **demo mode**. Click "Load a sample resume and job
 
 ## Testing
 
-74 tests across 10 files, about 93% statement coverage of `src/lib` and the API routes:
+77 tests across 10 files, about 93% statement coverage of `src/lib` and the API routes:
 
 - **Engine:** alias and boundary matching (Java vs JavaScript, C vs C++/C#, "Go" vs "go"), section and bullet parsing including wrapped PDF lines, overlapping date ranges, required/preferred classification, keyword quality, rubric scoring, weight redistribution, determinism, and strong-vs-weak ranking.
 - **AI layer:** grounding (dropping hallucinated originals, flagging invented numbers), prompt fencing, demo output conforming to the model schema, provider fallback, and redaction of what is sent.
@@ -162,6 +198,8 @@ Errors: `400 invalid_request` (with `details.fields`), `403 forbidden_origin`, `
 **`GET /api/status`** → `{ aiEnabled: boolean, model: string | null }`
 
 ## Deployment
+
+The live demo runs on Vercel's free Hobby plan with **no environment variables**, which is what puts it in demo mode.
 
 ### Vercel (recommended)
 
@@ -192,6 +230,10 @@ Run it behind a reverse proxy that sets `X-Forwarded-For` so rate limiting sees 
 - Text-based PDFs only. Scanned resumes would need OCR.
 - English-language resumes and postings.
 - Ideas: DOCX upload, side-by-side comparison of several postings, highlighting matches inside the resume text, and saved history with authentication.
+
+## Author
+
+Built by [@urhafa01](https://github.com/urhafa01).
 
 ## Disclaimer
 
