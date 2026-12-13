@@ -72,6 +72,13 @@ describe("analyzeResume", () => {
     expect(status("graphql")).toBe("missing");
   });
 
+  it("quotes evidence without bullet glyphs", () => {
+    const report = analyzeResume(SAMPLE_RESUME, SAMPLE_JOB, { now: NOW });
+    const evidence = report.skills.map((s) => s.evidence).filter(Boolean) as string[];
+    expect(evidence.length).toBeGreaterThan(0);
+    expect(evidence.every((e) => !/^[•\-*]\s/.test(e))).toBe(true);
+  });
+
   it("scores experience against the years required", () => {
     const report = analyzeResume(STRONG_RESUME, JOB, { now: NOW });
     expect(report.resume.yearsExperience).toBeCloseTo(5, 0);

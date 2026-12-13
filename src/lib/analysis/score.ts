@@ -3,7 +3,7 @@ import { parseJob, type ParsedJob } from "./job";
 import { parseResume, sectionKinds, type ParsedResume, type ResumeSectionKind } from "./resume";
 import { findSkills } from "./skills";
 import { categoryWeight, SKILL_BY_ID, SKILLS } from "./taxonomy";
-import { stem, tokenize } from "./text";
+import { stem, stripBullet, tokenize } from "./text";
 import type {
   AnalysisReport,
   ComponentId,
@@ -99,7 +99,8 @@ function collectResumeSkills(resume: ParsedResume): Map<string, ResumeSkillEvide
         !isListLine(line) && (structured ? EVIDENCE_SECTIONS.has(section.kind) : line.split(/\s+/).length >= 6);
       for (const [id, hit] of hits) {
         const existing = result.get(id);
-        const clipped = line.length > 220 ? `${line.slice(0, 217)}…` : line;
+        const clean = stripBullet(line);
+        const clipped = clean.length > 220 ? `${clean.slice(0, 217)}…` : clean;
         if (!existing) {
           result.set(id, { demonstrated: evidenceLine, evidence: clipped, mentions: hit.count });
         } else {
