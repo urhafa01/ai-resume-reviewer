@@ -1,26 +1,117 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Components reference roles (surface, ink, accent, good...)
+ * rather than raw colours, so light and dark themes swap in one place.
+ * Status colours are fixed across themes and always paired with an icon and
+ * a text label; they never carry meaning on their own.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  color-scheme: light;
+  --canvas: #f5f5f2;
+  --surface: #ffffff;
+  --surface-2: #f8f8f6;
+  --ink: #191919;
+  --ink-2: #4a4a4a;
+  --muted: #6b6b6b;
+  --line: rgba(11, 11, 11, 0.1);
+  --line-strong: rgba(11, 11, 11, 0.18);
+  --accent: #2370cd;
+  --accent-ink: #1757ac;
+  --accent-soft: #e8f1fd;
+  --track: #dbe9fb;
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --good-soft: #e7f6ea;
+  --warning: #fbb315;
+  --warning-ink: #8a5a00;
+  --warning-soft: #fdf4de;
+  --serious: #f18a59;
+  --serious-ink: #9a4214;
+  --serious-soft: #fdeee6;
+  --critical: #dc3c3d;
+  --critical-ink: #b3262a;
+  --critical-soft: #fcebeb;
+  --shadow: 0 1px 2px rgba(16, 16, 16, 0.04), 0 4px 16px rgba(16, 16, 16, 0.04);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --canvas: #111111;
+    --surface: #191919;
+    --surface-2: #202020;
+    --ink: #efefef;
+    --ink-2: #cfcfcf;
+    --muted: #9c9c9c;
+    --line: rgba(255, 255, 255, 0.1);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --accent: #338ced;
+    --accent-ink: #84b9f3;
+    --accent-soft: #15253a;
+    --track: #1d3150;
+    --good-ink: #53c556;
+    --good-soft: #13281a;
+    --warning-ink: #fbb315;
+    --warning-soft: #2c2410;
+    --serious-ink: #f18a59;
+    --serious-soft: #2e1d14;
+    --critical-ink: #eb6263;
+    --critical-soft: #2e1616;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   }
 }
 
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-track: var(--track);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-good-soft: var(--good-soft);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
+  --color-serious: var(--serious);
+  --color-serious-ink: var(--serious-ink);
+  --color-serious-soft: var(--serious-soft);
+  --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
+  --color-critical-soft: var(--critical-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --shadow-card: var(--shadow);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
