@@ -179,9 +179,9 @@ describe("generateInsights", () => {
 describe("redactPii", () => {
   it("removes emails, phones and profile URLs but keeps content", () => {
     const { text, redactions } = redactPii(
-      "Jane <jane.doe@mail.com> +1 (555) 123-4567 linkedin.com/in/jane https://jane.dev Built 3 APIs in 2024",
+      "Jane <jane.doe@example.com> +1 (555) 123-4567 linkedin.com/in/jane https://jane.example.org Built 3 APIs in 2024",
     );
-    expect(text).not.toMatch(/jane\.doe|555|linkedin\.com|jane\.dev/);
+    expect(text).not.toMatch(/jane\.doe|555|linkedin\.com|jane\.example/);
     expect(text).toContain("Built 3 APIs in 2024");
     expect(redactions).toBe(4);
   });

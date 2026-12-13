@@ -8,6 +8,9 @@ import { analyzeLimiter } from "@/lib/server/limiters";
 import { clientKey } from "@/lib/server/rate-limit";
 import { AnalyzeRequestSchema, parseOrThrow } from "@/lib/validation";
 
+// Upper bound for one analysis, including a live model call with one retry.
+export const maxDuration = 60;
+
 // JSON-encoded text can grow (escapes, unicode); leave generous headroom.
 const MAX_BODY_BYTES = (LIMITS.resumeMaxChars + LIMITS.jobMaxChars) * 4;
 

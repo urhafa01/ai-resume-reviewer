@@ -151,7 +151,7 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests with coverage and a 
 
 All endpoints return JSON. Errors have the shape `{ "error": { "code", "message", "details?" } }`.
 
-**`POST /api/extract`**: multipart form with a `file` field (PDF, ≤ 5 MB, first 10 pages).
+**`POST /api/extract`**: multipart form with a `file` field (PDF, ≤ 4 MB, first 10 pages).
 → `{ text, pages, pagesRead, characters, fileName }`
 Errors: `400 invalid_request`, `413 payload_too_large`, `415 unsupported_media_type`, `422 pdf_unreadable | pdf_no_text`, `429 rate_limited`.
 
@@ -184,7 +184,7 @@ Run it behind a reverse proxy that sets `X-Forwarded-For` so rate limiting sees 
 
 - **Rate limiting** is in-memory and per instance, which protects a single server or a hobby deployment. For serverless at scale, back `RateLimiter.check` with a shared store such as Upstash Redis. The interface is already isolated for that.
 - **Spend control:** set a monthly budget and usage alerts on the OpenAI project that owns the key.
-- **Body size:** uploads are capped at 5 MB in the app. Some platforms impose lower request limits; Vercel's is 4.5 MB.
+- **Body size:** uploads are capped at 4 MB, below Vercel's 4.5 MB request-body limit, so users always get the app's own error message.
 
 ## Limitations and roadmap
 

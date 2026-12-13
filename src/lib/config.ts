@@ -4,7 +4,8 @@ import "server-only";
 export { LIMITS } from "./limits";
 
 export const DEFAULT_OPENAI_MODEL = "gpt-5.4-mini";
-export const OPENAI_TIMEOUT_MS = 45_000;
+/** Per-attempt timeout; with one retry this stays inside the route's 60 s maxDuration. */
+export const OPENAI_TIMEOUT_MS = 25_000;
 
 export interface AiConfig {
   enabled: boolean;

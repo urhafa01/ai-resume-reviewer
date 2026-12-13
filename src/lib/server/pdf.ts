@@ -40,7 +40,7 @@ export async function extractPdfText(bytes: Uint8Array): Promise<ExtractedPdf> {
     throw new AppError("invalid_request", "The uploaded file is empty.", 400);
   }
   if (bytes.byteLength > LIMITS.pdfMaxBytes) {
-    throw new AppError("payload_too_large", "PDF must be 5 MB or smaller.", 413);
+    throw new AppError("payload_too_large", `PDF must be ${LIMITS.pdfMaxLabel} or smaller.`, 413);
   }
   if (!isPdf(bytes)) {
     throw new AppError("unsupported_media_type", "That file is not a valid PDF.", 415);

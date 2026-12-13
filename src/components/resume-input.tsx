@@ -39,7 +39,7 @@ export function ResumeInput({ value, onChange, error, disabled }: ResumeInputPro
       return;
     }
     if (selected.size > LIMITS.pdfMaxBytes) {
-      setUploadError("PDF must be 5 MB or smaller.");
+      setUploadError(`PDF must be ${LIMITS.pdfMaxLabel} or smaller.`);
       return;
     }
     setUploading(true);
@@ -139,7 +139,7 @@ export function ResumeInput({ value, onChange, error, disabled }: ResumeInputPro
                   </button>
                 )}
               </p>
-              <p className="mt-1 text-xs text-muted">Text-based PDF, up to 5 MB. Processed in memory, never stored.</p>
+              <p className="mt-1 text-xs text-muted">Text-based PDF, up to {LIMITS.pdfMaxLabel}. Processed in memory, never stored.</p>
             </>
           )}
           <input

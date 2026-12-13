@@ -26,7 +26,7 @@ export async function POST(request: Request): Promise<Response> {
       throw new AppError("invalid_request", "Attach a PDF in the `file` field.", 400);
     }
     if (file.size > LIMITS.pdfMaxBytes) {
-      throw new AppError("payload_too_large", "PDF must be 5 MB or smaller.", 413);
+      throw new AppError("payload_too_large", `PDF must be ${LIMITS.pdfMaxLabel} or smaller.`, 413);
     }
 
     // The file is processed in memory and never written to disk or logged.

@@ -3,8 +3,12 @@
  * Safe to import from client components (no environment access here).
  */
 export const LIMITS = {
-  /** Max PDF upload size in bytes (5 MB). */
-  pdfMaxBytes: 5 * 1024 * 1024,
+  /**
+   * Max PDF upload size in bytes (4 MB). Kept below Vercel's 4.5 MB request
+   * body limit so oversized files get this app's error, not the platform's.
+   */
+  pdfMaxBytes: 4 * 1024 * 1024,
+  pdfMaxLabel: "4 MB",
   /** Max pages we will parse from a PDF; resumes longer than this are unusual. */
   pdfMaxPages: 10,
   resumeMinChars: 200,
